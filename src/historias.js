@@ -24,7 +24,9 @@ export const enlaceDe = (h) => `https://www.umbralapp.lat${pathDe(h.screen, h.pa
 const archivos = new Map();
 export function prepararArchivo(h) {
   if (!h || !h.video || archivos.has(h.id)) return;
-  const promesa = fetch(h.video)
+  // Versión para compartir: 9:16, con la marca Umbral, el nombre de la
+  // práctica y umbralapp.lat sobre el video.
+  const promesa = fetch(h.video.replace('.mp4', '-compartir.mp4'))
     .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('sin video'))))
     .then((blob) => { const f = new File([blob], `umbral-${h.id}.mp4`, { type: 'video/mp4' }); archivos.set(h.id, f); return f; })
     .catch(() => { archivos.delete(h.id); return null; });
