@@ -40,8 +40,6 @@ function Afirmaciones({ onNavigate, user }) {
 
         <Programa
           onVolver={() => onNavigate('home')}
-          seccion="afirmaciones"
-          onIrSeccion={(k) => onNavigate(k)}
           nombre="Afirmaciones"
           imagen="/ritual/calma.webp"
           imagenPos="50% 40%"

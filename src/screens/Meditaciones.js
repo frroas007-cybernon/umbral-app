@@ -15,8 +15,6 @@ function Meditaciones({ onNavigate, user }) {
 
         <Programa
           onVolver={() => onNavigate('home')}
-          seccion="meditaciones"
-          onIrSeccion={(k) => onNavigate(k)}
           nombre="Meditaciones"
           imagen="/ritual/respiracion.webp"
           imagenPos="62% 55%"

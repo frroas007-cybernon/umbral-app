@@ -1288,16 +1288,53 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 .escena.en-recorrido .historias-foto { opacity: 0; pointer-events: none; }
 .historias-foto { transition: opacity 400ms ease; }
 
-/* Paso directo entre secciones desde Meditaciones, Afirmaciones y Yoga */
-.secciones {
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-  margin: 0 -20px 18px; padding: 0 20px;
-}
-.secciones::-webkit-scrollbar { display: none; }
-.seccion {
-  flex: 0 0 auto; height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--linea-fuerte); background: none; color: var(--tinta);
-  font: 500 14.5px 'DM Sans', sans-serif;
-}
-.seccion[aria-current="page"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); cursor: default; }
-.seccion:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+/* ESCALA MÁS LIVIANA (28 nov): todo un punto más chico y con más aire
+   entre bloques, para que cada parte respire. */
+.screen-content { padding-left: 22px; padding-right: 22px; }
+.escena { margin-left: -22px; margin-right: -22px; }
+.historias { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; scroll-padding-inline: 22px; }
+
+.escena-titulo { font-size: 40px; }
+.escena-sub { font-size: 15px; }
+.escena-saludo { font-size: 14px; }
+.escena-panel { padding: 16px; border-radius: 24px; }
+.escena-panel-nombre { font-size: 17px; }
+.escena-panel-sub, .escena-panel-etiqueta { font-size: 13px; }
+.escena-comenzar, .escena-respirar { height: 44px; font-size: 15px; }
+.escena-respirar { font-size: 14px; }
+.historias-foto .historia-anillo { width: 56px; height: 56px; }
+.historias-foto .historia-circulo { width: 60px; font-size: 12px; }
+.escena-arriba { padding-top: calc(112px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(106px + env(safe-area-inset-top, 0px)); } }
+
+.section-title, .bloque-titulo { font-size: 18px; }
+.animo { margin: 32px 0 40px; }
+.animo-palabra { font-size: 15px; }
+.animo-cita { font-size: 19px; }
+.carrusel-item { width: 200px; }
+.carrusel-titulo { font-size: 17px; }
+
+.programa-nombre { font-size: 36px; }
+.programa-sub { font-size: 15px; }
+.programa-meta { font-size: 13px; margin-bottom: 8px; }
+.programa-lista-titulo { margin-top: 36px; }
+.paso { min-height: 70px; padding-top: 8px; padding-bottom: 8px; }
+.recorrido { gap: 12px; }
+.paso-foto { width: 54px; height: 54px; border-radius: 14px; }
+.paso-titulo { font-size: 15px; }
+.paso-meta { font-size: 13px; }
+
+.ritual-titulo { font-size: 33px; }
+.ritual-meta { font-size: 14px; margin-bottom: 24px; }
+.ritual-desc { font-size: 15px; margin: 32px 0 28px; }
+.chip { height: 28px; font-size: 12.5px; }
+.btn-main { min-height: 46px; font-size: 15px; }
+.btn-sec { min-height: 44px; font-size: 15px; }
+.guia { padding: 10px 12px; margin-bottom: 14px; }
+.guia img { width: 38px; height: 38px; }
+.guia-quien { font-size: 14px; }
+.guia-ig { font-size: 13px; }
+.segmento button { min-height: 36px; font-size: 14px; }
+
+.nav-item { font-size: 11.5px; }
+.compartir-icono { width: 38px; height: 38px; }

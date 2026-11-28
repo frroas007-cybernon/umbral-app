@@ -18,17 +18,9 @@ function minutos(duracion) {
   return isNaN(n) ? 0 : n;
 }
 
-// Las secciones de la app, para pasar de una a otra sin volver al Inicio.
-const SECCIONES = [
-  { key: 'meditaciones', label: 'Meditaciones' },
-  { key: 'afirmaciones', label: 'Afirmaciones' },
-  { key: 'yoga', label: 'Yoga' },
-];
-
-function Programa({ onVolver, onIrSeccion, seccion, nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
+function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
   const [proporcion, setProporcion] = useState(() => proporcionDe(imagen));
   const disponibles = items.filter(s => s.free);
-  const primera = disponibles[0];
   const total = disponibles.reduce((acc, s) => acc + minutos(s.duracion), 0);
   const Unidad = singular.charAt(0).toUpperCase() + singular.slice(1);
 
@@ -50,28 +42,6 @@ function Programa({ onVolver, onIrSeccion, seccion, nombre, imagen, imagenPos, t
         <div className="programa-meta">
           {disponibles.length === 1 ? `1 ${singular} disponible` : `${disponibles.length} ${unidad} disponibles`}, {total} minutos en total
         </div>
-
-        {onIrSeccion && (
-          <nav className="secciones" aria-label="Secciones de Umbral">
-            {SECCIONES.map((x) => (
-              <button
-                key={x.key}
-                type="button"
-                className="seccion"
-                aria-current={x.key === seccion ? 'page' : undefined}
-                onClick={() => { if (x.key !== seccion) onIrSeccion(x.key); }}
-              >
-                {x.label}
-              </button>
-            ))}
-          </nav>
-        )}
-
-        {primera && (
-          <button type="button" className="btn-main programa-cta" onClick={() => onAbrir(primera)}>
-            Comenzar con {primera.titulo}
-          </button>
-        )}
 
         <h2 className="section-title programa-lista-titulo">Tu recorrido</h2>
         <ol className="recorrido">
