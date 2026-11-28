@@ -70,20 +70,27 @@ const POR_ANIMO = {
   paz: { titulo: 'Para ir más profundo', practica: 'observacion' },
 };
 
-// Carrusel como los de Instagram: una foto a todo el ancho por vez, se pasa
-// deslizando hacia el lado, con puntos abajo y el número arriba a la derecha.
+// Carrusel como los de Instagram, en tarjetas redondeadas: se pasa de una en
+// una deslizando hacia el lado, se asoma la siguiente y abajo van los puntos.
 function CarruselIG({ items, onAbrir }) {
   const pista = useRef(null);
   const [actual, setActual] = useState(0);
+  // Paso entre tarjetas: ancho de una tarjeta más el espacio entre ellas.
+  const paso = () => {
+    const el = pista.current;
+    const a = el && el.children[0];
+    const b = el && el.children[1];
+    return a && b ? b.offsetLeft - a.offsetLeft : (el ? el.clientWidth : 1);
+  };
   const alDeslizar = () => {
     const el = pista.current;
     if (!el) return;
-    const i = Math.round(el.scrollLeft / el.clientWidth);
+    const i = Math.min(items.length - 1, Math.round(el.scrollLeft / paso()));
     if (i !== actual) setActual(i);
   };
   const ir = (i) => {
     const el = pista.current;
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+    if (el) el.scrollTo({ left: i * paso(), behavior: 'smooth' });
   };
   return (
     <div className="carrusel-ig">
@@ -97,6 +104,7 @@ function CarruselIG({ items, onAbrir }) {
             aria-label={`${c.titulo}, ${c.sub}. ${i + 1} de ${items.length}`}
           >
             <img src={c.imagen} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width="1080" height="1350" />
+            <span className="carrusel-ig-numero" aria-hidden="true">{i + 1}/{items.length}</span>
             <span className="carrusel-ig-texto">
               <span className="carrusel-ig-titulo">{c.titulo}</span>
               <span className="carrusel-ig-sub">{c.sub}</span>
@@ -104,7 +112,6 @@ function CarruselIG({ items, onAbrir }) {
           </button>
         ))}
       </div>
-      <span className="carrusel-ig-numero" aria-hidden="true">{actual + 1}/{items.length}</span>
       <div className="carrusel-ig-puntos">
         {items.map((c, i) => (
           <button
