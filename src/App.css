@@ -1338,3 +1338,17 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 
 .nav-item { font-size: 11.5px; }
 .compartir-icono { width: 38px; height: 38px; }
+
+/* Ajustes 28 nov: fotos de portada a todo el ancho con el nuevo margen,
+   tarjetas de la clase con el mismo espaciado que las filas de clases,
+   y círculos de historias más grandes. */
+.programa-hero { margin-left: -22px; margin-right: -22px; width: calc(100% + 44px); }
+.ritual-cuerpo { padding-left: 22px; padding-right: 22px; }
+.guia { margin: 0 0 12px; min-height: 70px; padding: 10px 14px 10px 10px; }
+.ritual-desc { margin-bottom: 28px; }
+.ritual-acciones { margin-top: 18px; gap: 8px; }
+.historias-foto .historia-anillo { width: 70px; height: 70px; }
+.historias-foto .historia-circulo { width: 76px; font-size: 12.5px; }
+.historias-foto { gap: 12px; }
+.escena-arriba { padding-top: calc(128px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(122px + env(safe-area-inset-top, 0px)); } }
