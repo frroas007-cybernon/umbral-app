@@ -1,6 +1,7 @@
 import React from 'react';
 
-// Barra de pestañas inferior. Íconos SVG de una sola familia:
+// Barra de pestañas flotante, como la de Instagram: una cápsula de vidrio
+// sobre el contenido, solo con íconos. Íconos SVG de una sola familia:
 // contorno cuando la pestaña está inactiva, relleno cuando está activa.
 const COLOR_ACTIVO = 'var(--accion)';
 const COLOR_INACTIVO = 'var(--tinta-sec)';
@@ -51,10 +52,10 @@ function NavBar({ active, onNavigate }) {
             type="button"
             className={`nav-item ${activo ? 'active' : ''}`}
             aria-current={activo ? 'page' : undefined}
+            aria-label={label}
             onClick={() => onNavigate(destino)}
           >
             <Icono activo={activo} />
-            <span className="nav-text">{label}</span>
           </button>
         );
       })}

@@ -47,10 +47,10 @@ function debeMostrarRecorrido() {
 }
 
 const CARRUSEL = [
-  { titulo: 'Meditaciones', sub: '3 sesiones guiadas', screen: 'meditaciones', imagen: '/carrusel/meditaciones.webp' },
-  { titulo: 'Afirmaciones', sub: 'Frases para la calma', screen: 'afirmaciones', imagen: '/carrusel/afirmaciones.webp' },
-  { titulo: 'Yoga', sub: 'Clases cortas', screen: 'yoga', imagen: '/carrusel/yoga.webp' },
-  { titulo: 'Respirar', sub: 'Un minuto, guiado', screen: 'respirar', imagen: '/carrusel/respirar.webp' },
+  { titulo: 'Meditaciones', sub: '3 sesiones guiadas', screen: 'meditaciones', imagen: '/carrusel/meditaciones-4x5.webp' },
+  { titulo: 'Afirmaciones', sub: 'Frases para la calma', screen: 'afirmaciones', imagen: '/carrusel/afirmaciones-4x5.webp' },
+  { titulo: 'Yoga', sub: 'Clases cortas', screen: 'yoga', imagen: '/carrusel/yoga-4x5.webp' },
+  { titulo: 'Respirar', sub: 'Un minuto, guiado', screen: 'respirar', imagen: '/carrusel/respirar-4x5.webp' },
 ];
 
 // Sugerencia según el momento del día...
@@ -69,6 +69,57 @@ const POR_ANIMO = {
   tranquilo: { titulo: 'Para quedarte en la calma', practica: 'calma' },
   paz: { titulo: 'Para ir más profundo', practica: 'observacion' },
 };
+
+// Carrusel como los de Instagram: una foto a todo el ancho por vez, se pasa
+// deslizando hacia el lado, con puntos abajo y el número arriba a la derecha.
+function CarruselIG({ items, onAbrir }) {
+  const pista = useRef(null);
+  const [actual, setActual] = useState(0);
+  const alDeslizar = () => {
+    const el = pista.current;
+    if (!el) return;
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (i !== actual) setActual(i);
+  };
+  const ir = (i) => {
+    const el = pista.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+  };
+  return (
+    <div className="carrusel-ig">
+      <div className="carrusel-ig-pista" ref={pista} onScroll={alDeslizar}>
+        {items.map((c, i) => (
+          <button
+            key={c.titulo}
+            type="button"
+            className="carrusel-ig-foto"
+            onClick={() => onAbrir(c)}
+            aria-label={`${c.titulo}, ${c.sub}. ${i + 1} de ${items.length}`}
+          >
+            <img src={c.imagen} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width="1080" height="1350" />
+            <span className="carrusel-ig-texto">
+              <span className="carrusel-ig-titulo">{c.titulo}</span>
+              <span className="carrusel-ig-sub">{c.sub}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <span className="carrusel-ig-numero" aria-hidden="true">{actual + 1}/{items.length}</span>
+      <div className="carrusel-ig-puntos">
+        {items.map((c, i) => (
+          <button
+            key={c.titulo}
+            type="button"
+            className={i === actual ? 'activo' : ''}
+            aria-label={`Ver ${c.titulo}`}
+            aria-current={i === actual ? 'true' : undefined}
+            onClick={() => ir(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Home({ onNavigate, user }) {
   const [animo, setAnimo] = useState(null);
@@ -248,17 +299,7 @@ function Home({ onNavigate, user }) {
 
         <section aria-labelledby="practica-titulo">
           <h2 id="practica-titulo" className="bloque-titulo">Tu práctica</h2>
-          <div className="carrusel">
-            {CARRUSEL.map(c => (
-              <button key={c.titulo} type="button" className="carrusel-item" onClick={() => onNavigate(c.screen)}>
-                <img src={c.imagen} alt="" loading="lazy" decoding="async" width="720" height="960" />
-                <span className="carrusel-texto">
-                  <span className="carrusel-titulo">{c.titulo}</span>
-                  <span className="carrusel-sub">{c.sub}</span>
-                </span>
-              </button>
-            ))}
-          </div>
+          <CarruselIG items={CARRUSEL} onAbrir={(c) => { trackEvent('carrusel_abierto', { seccion: c.screen }); onNavigate(c.screen); }} />
         </section>
 
       </div>
