@@ -26,7 +26,7 @@ function barajar(lista) {
 
 // Fila de círculos del Inicio. El orden es al azar en cada visita, con las
 // historias que la persona aún no ve primero (como en Instagram).
-function Historias({ onNavigate, fotoRespirar }) {
+function Historias({ onNavigate, fotoRespirar, sobreFoto = false }) {
   const [vistas, setVistas] = useState(leerVistas);
   const orden = useMemo(() => {
     const v = leerVistas();
@@ -41,7 +41,7 @@ function Historias({ onNavigate, fotoRespirar }) {
 
   return (
     <>
-      <div className="historias" role="list" aria-label="Historias">
+      <div className={`historias ${sobreFoto ? 'historias-foto' : ''}`} role="list" aria-label="Historias">
         {orden.map((h, i) => (
           <button
             key={h.id}

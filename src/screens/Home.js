@@ -171,6 +171,8 @@ function Home({ onNavigate, user }) {
             </button>
           )}
 
+          <Historias onNavigate={onNavigate} fotoRespirar={ESCENAS[momento]} sobreFoto />
+
           <div className="escena-arriba">
             <div className="escena-saludo">{primerNombre ? `${saludo}, ${primerNombre}` : saludo}</div>
             <h1 className="escena-titulo">{frasePortada.titulo}</h1>
@@ -202,8 +204,6 @@ function Home({ onNavigate, user }) {
             </div>
           </div>
         </section>
-
-        <Historias onNavigate={onNavigate} fotoRespirar={ESCENAS[momento]} />
 
         <section className="animo" aria-labelledby="animo-titulo">
           <h2 id="animo-titulo" className="bloque-titulo">¿Cómo llegas?</h2>

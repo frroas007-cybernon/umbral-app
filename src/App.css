@@ -1272,3 +1272,18 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
   .visor-respirar img { animation: none; }
   .visor-respirar-circulo { animation-duration: 8s; }
 }
+
+/* Historias sobre la foto del Inicio, arriba de todo */
+.historias-foto {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 1; margin: 0;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 8px;
+}
+.historias-foto .historia-circulo { color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,0.45); width: 66px; }
+.historias-foto .historia-anillo { width: 62px; height: 62px; background: conic-gradient(from 210deg, #F2B27A, #FFFFFF, #F2B27A); }
+.historias-foto .historia-anillo img { border-color: rgba(10,16,22,0.55); }
+.historias-foto .historia-circulo.vista .historia-anillo { background: rgba(255,255,255,0.45); }
+.historias-foto .historia-circulo.vista .historia-nombre { color: rgba(255,255,255,0.78); }
+.escena-arriba { padding-top: calc(124px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(116px + env(safe-area-inset-top, 0px)); } }
+.escena.en-recorrido .historias-foto { opacity: 0; pointer-events: none; }
+.historias-foto { transition: opacity 400ms ease; }
