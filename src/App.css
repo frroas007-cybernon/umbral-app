@@ -1411,3 +1411,9 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 .nav-item.active { background: color-mix(in srgb, var(--tinta) 9%, transparent); }
 .nav-item:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
 .screen-content { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+
+/* La escena del Inicio ocupa la pantalla completa: lo de abajo aparece
+   solo al deslizar. El panel queda sobre la barra flotante. */
+.escena { height: 844px; }
+@media (max-width: 420px) { .escena { height: 100dvh; min-height: 560px; } }
+.escena-panel { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
