@@ -171,8 +171,6 @@ function Home({ onNavigate, user }) {
             </button>
           )}
 
-          <Historias onNavigate={onNavigate} fotoRespirar={ESCENAS[momento]} sobreFoto />
-
           <div className="escena-arriba">
             <div className="escena-saludo">{primerNombre ? `${saludo}, ${primerNombre}` : saludo}</div>
             <h1 className="escena-titulo">{frasePortada.titulo}</h1>
@@ -181,6 +179,7 @@ function Home({ onNavigate, user }) {
                 ? `${frasePortada.sub} Llevas ${racha} ${racha === 1 ? 'día' : 'días'} seguidos.`
                 : frasePortada.sub}
             </p>
+            <Historias onNavigate={onNavigate} fotoRespirar={ESCENAS[momento]} sobreFoto />
           </div>
 
           <div className="escena-panel">

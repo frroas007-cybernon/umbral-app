@@ -1352,3 +1352,8 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 .historias-foto { gap: 12px; }
 .escena-arriba { padding-top: calc(128px + env(safe-area-inset-top, 0px)); }
 @media (max-width: 420px) { .escena-arriba { padding-top: calc(122px + env(safe-area-inset-top, 0px)); } }
+
+/* Historias debajo del saludo (28 nov): el saludo vuelve arriba */
+.escena-arriba { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(28px + env(safe-area-inset-top, 0px)); } }
+.historias-foto { position: relative; top: auto; left: auto; right: auto; margin: 22px -20px 0; padding: 2px 20px 6px; scroll-padding-inline: 20px; }
