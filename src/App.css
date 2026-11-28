@@ -1417,3 +1417,14 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 .escena { height: 844px; }
 @media (max-width: 420px) { .escena { height: 100dvh; min-height: 560px; } }
 .escena-panel { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* La primera página del Inicio queda fija: al deslizar, el resto sube por
+   encima como una hoja, y la foto con "Para hoy" no se mueve. */
+.escena { position: sticky; top: -20px; z-index: 0; }
+@media (min-width: 421px) { .escena { top: -48px; } }
+.hoja {
+  position: relative; z-index: 1; margin: 0 -22px; padding: 30px 22px 8px;
+  background: var(--fondo); border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 30px rgba(8, 12, 18, 0.18);
+}
+.hoja .animo { margin-top: 0; }

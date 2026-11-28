@@ -255,6 +255,7 @@ function Home({ onNavigate, user }) {
           </div>
         </section>
 
+        <div className="hoja">
         <section className="animo" aria-labelledby="animo-titulo">
           <h2 id="animo-titulo" className="bloque-titulo">¿Cómo llegas?</h2>
           <div className="animo-palabras">
@@ -302,6 +303,7 @@ function Home({ onNavigate, user }) {
           <CarruselIG items={CARRUSEL} onAbrir={(c) => { trackEvent('carrusel_abierto', { seccion: c.screen }); onNavigate(c.screen); }} />
         </section>
 
+        </div>
       </div>
 
       <NavBar active="inicio" onNavigate={onNavigate} />
