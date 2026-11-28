@@ -15,6 +15,8 @@ function Yoga({ onNavigate, user }) {
 
         <Programa
           onVolver={() => onNavigate('home')}
+          seccion="yoga"
+          onIrSeccion={(k) => onNavigate(k)}
           nombre="Yoga"
           imagen="/yoga2.webp"
           imagenPos="55% 20%"

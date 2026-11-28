@@ -1287,3 +1287,17 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 @media (max-width: 420px) { .escena-arriba { padding-top: calc(116px + env(safe-area-inset-top, 0px)); } }
 .escena.en-recorrido .historias-foto { opacity: 0; pointer-events: none; }
 .historias-foto { transition: opacity 400ms ease; }
+
+/* Paso directo entre secciones desde Meditaciones, Afirmaciones y Yoga */
+.secciones {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -20px 18px; padding: 0 20px;
+}
+.secciones::-webkit-scrollbar { display: none; }
+.seccion {
+  flex: 0 0 auto; height: 38px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--linea-fuerte); background: none; color: var(--tinta);
+  font: 500 14.5px 'DM Sans', sans-serif;
+}
+.seccion[aria-current="page"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); cursor: default; }
+.seccion:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }

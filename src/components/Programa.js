@@ -18,7 +18,14 @@ function minutos(duracion) {
   return isNaN(n) ? 0 : n;
 }
 
-function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
+// Las secciones de la app, para pasar de una a otra sin volver al Inicio.
+const SECCIONES = [
+  { key: 'meditaciones', label: 'Meditaciones' },
+  { key: 'afirmaciones', label: 'Afirmaciones' },
+  { key: 'yoga', label: 'Yoga' },
+];
+
+function Programa({ onVolver, onIrSeccion, seccion, nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
   const [proporcion, setProporcion] = useState(() => proporcionDe(imagen));
   const disponibles = items.filter(s => s.free);
   const primera = disponibles[0];
@@ -43,6 +50,22 @@ function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unid
         <div className="programa-meta">
           {disponibles.length === 1 ? `1 ${singular} disponible` : `${disponibles.length} ${unidad} disponibles`}, {total} minutos en total
         </div>
+
+        {onIrSeccion && (
+          <nav className="secciones" aria-label="Secciones de Umbral">
+            {SECCIONES.map((x) => (
+              <button
+                key={x.key}
+                type="button"
+                className="seccion"
+                aria-current={x.key === seccion ? 'page' : undefined}
+                onClick={() => { if (x.key !== seccion) onIrSeccion(x.key); }}
+              >
+                {x.label}
+              </button>
+            ))}
+          </nav>
+        )}
 
         {primera && (
           <button type="button" className="btn-main programa-cta" onClick={() => onAbrir(primera)}>
