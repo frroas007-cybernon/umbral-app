@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import CompletadaModal from './CompletadaModal';
 import Reproductor from './Reproductor';
 import Volver from './Volver';
 import { proporcionDe, medirProporcion } from '../proporciones';
 import { useRacha } from '../hooks/useRacha';
 import { trackEvent, trackError } from '../analytics';
+import { HISTORIAS, enlaceDe, prepararArchivo, compartirHistoria } from '../historias';
 
 // Caché propia para los audios guardados sin conexión. El service worker no la
 // borra al actualizarse (ver public/sw.js).
@@ -29,6 +30,21 @@ function SesionRitual({
   const [proporcion, setProporcion] = useState(() => proporcionDe(imagen));
   const [copiado, setCopiado] = useState(false);
   const { marcarCompletada, guardarRating } = useRacha(user, tipo);
+  const [avisoHistoria, setAvisoHistoria] = useState('');
+
+  // Si esta práctica tiene clip, se puede compartir como historia de Instagram.
+  const historia = useMemo(
+    () => HISTORIAS.find((h) => h.video && enlaceDe(h) === `https://www.umbralapp.lat${window.location.pathname}`) || null,
+    [],
+  );
+  useEffect(() => { prepararArchivo(historia); }, [historia]);
+
+  const compartirComoHistoria = async () => {
+    const r = await compartirHistoria(historia, 'clase');
+    if (r === 'cancelado') return;
+    setAvisoHistoria('Enlace copiado. En Instagram, pégalo con el sticker de enlace.');
+    setTimeout(() => setAvisoHistoria(''), 5000);
+  };
 
   const completar = (origen) => {
     if (completada) return;
@@ -165,6 +181,22 @@ function SesionRitual({
             <span className="guia-ig">{copiado ? 'Pégalo donde quieras enviarlo' : 'Envía el enlace directo a quien quieras'}</span>
           </span>
         </button>
+
+        {historia && (
+          <button type="button" className="guia compartir" onClick={compartirComoHistoria}>
+            <span className="compartir-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <rect x="4" y="4" width="16" height="16" rx="4.5" strokeWidth="2" style={{ fill: 'none', stroke: 'currentColor' }} />
+                <circle cx="12" cy="12" r="3.6" strokeWidth="2" style={{ fill: 'none', stroke: 'currentColor' }} />
+                <circle cx="16.6" cy="7.4" r="1.1" style={{ fill: 'currentColor' }} />
+              </svg>
+            </span>
+            <span className="guia-texto">
+              <span className="guia-quien">Compartir como historia</span>
+              <span className="guia-ig">{avisoHistoria || 'Un video corto, listo para Instagram'}</span>
+            </span>
+          </button>
+        )}
 
         <div className="ritual-acciones">
           <button type="button" className="btn-sec" onClick={() => completar('boton')} disabled={completada}>

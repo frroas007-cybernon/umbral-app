@@ -4,6 +4,7 @@ import NavBar from '../components/NavBar';
 import { momentoDelDia, saludoDelDia } from '../components/Cielo';
 import { TARJETAS_ANIMO, fraseDelDia } from '../contenido';
 import { useRacha } from '../hooks/useRacha';
+import Historias from '../components/Historias';
 
 const moods = [
   { key: 'ansioso', label: 'Ansiedad' },
@@ -169,6 +170,8 @@ function Home({ onNavigate, user }) {
               <span className="recorrido-saltar">Toca para saltar</span>
             </button>
           )}
+
+          <Historias onNavigate={onNavigate} fotoRespirar={ESCENAS[momento]} sobreFoto />
 
           <div className="escena-arriba">
             <div className="escena-saludo">{primerNombre ? `${saludo}, ${primerNombre}` : saludo}</div>

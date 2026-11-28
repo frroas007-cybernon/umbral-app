@@ -1170,3 +1170,185 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 @media (prefers-reduced-motion: reduce) {
   .screen { animation: none; }
 }
+
+/* Historias: fila de círculos en el Inicio */
+.historias {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity;
+  margin: 18px -20px 4px; padding: 2px 20px 6px; scroll-padding-inline: 20px; scrollbar-width: none;
+}
+.historias::-webkit-scrollbar { display: none; }
+.historia-circulo {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 72px; padding: 0; border: none; background: none; cursor: pointer; scroll-snap-align: start;
+  color: var(--tinta); font: 500 12.5px/1.2 'DM Sans', sans-serif;
+}
+.historia-anillo {
+  display: block; width: 68px; height: 68px; border-radius: 50%; padding: 3px;
+  background: conic-gradient(from 210deg, var(--sol), var(--mar), var(--sol));
+  transition: transform 160ms ease;
+}
+.historia-circulo:active .historia-anillo { transform: scale(0.94); }
+.historia-circulo.vista .historia-anillo { background: var(--linea-fuerte); padding: 1.5px; }
+.historia-anillo img {
+  display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 50%;
+  border: 2.5px solid var(--fondo); background: var(--linea);
+}
+.historia-circulo.vista .historia-anillo img { border-width: 4px; }
+.historia-circulo.vista .historia-nombre { color: var(--tinta-sec); }
+.historia-circulo:focus-visible { outline: none; }
+.historia-circulo:focus-visible .historia-anillo { box-shadow: 0 0 0 3px var(--fondo), 0 0 0 5px var(--tinta); }
+
+/* Visor de historias a pantalla completa */
+.visor {
+  position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff;
+  animation: visor-entra 260ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  touch-action: none; -webkit-user-select: none; user-select: none;
+}
+@keyframes visor-entra { from { opacity: 0; transform: scale(0.96); } }
+.visor-escena { position: absolute; inset: 0; }
+.visor-escena video, .visor-respirar img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+}
+@media (min-aspect-ratio: 3/4) {
+  .visor-escena video, .visor-respirar img { object-fit: contain; }
+}
+.visor-velo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.55) 100%);
+}
+.visor-arriba {
+  position: absolute; top: 0; left: 0; right: 0; pointer-events: none;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0;
+}
+.visor-barras { display: flex; gap: 4px; }
+.visor-barras > span { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,0.35); overflow: hidden; }
+.visor-barras > span > span { display: block; height: 100%; background: #fff; transform-origin: left center; }
+.visor-cabecera { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.visor-quien { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-left: 4px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+.visor-nombre { font: 600 15px/1.25 'DM Sans', sans-serif; }
+.visor-sub { font-size: 13px; color: rgba(255,255,255,0.82); }
+.visor-icono {
+  pointer-events: auto; width: 44px; height: 44px; display: grid; place-items: center;
+  border: none; background: none; color: #fff; cursor: pointer; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4));
+}
+.visor-abajo {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 0 14px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.visor-acciones { display: flex; gap: 10px; }
+.visor-ir {
+  flex: 1; height: 52px; border: none; border-radius: 999px; cursor: pointer;
+  background: #fff; color: #10181E; font: 600 16px 'DM Sans', sans-serif;
+}
+.visor-compartir {
+  width: 52px; height: 52px; flex: 0 0 auto; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,0.55); color: #fff;
+  background: rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.visor-aviso {
+  margin: 0 auto 10px; max-width: 340px; padding: 10px 14px; border-radius: 14px; text-align: center;
+  font-size: 14px; line-height: 1.35; background: rgba(16,24,30,0.72);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* Historia de respiración: el círculo crece al inhalar y baja al exhalar */
+.visor-respirar { position: absolute; inset: 0; display: grid; place-items: center; }
+.visor-respirar img { animation: escena-deriva 24s ease-in-out both; }
+.visor-respirar-circulo {
+  position: relative; width: min(62vw, 300px); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.85);
+  background: radial-gradient(circle, rgba(255,255,255,0.22), rgba(255,255,255,0.04) 70%);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  animation: respirar-ciclo 8s ease-in-out infinite;
+}
+.visor-respirar-texto {
+  position: absolute; font: 500 34px/1 'Cormorant Garamond', serif; letter-spacing: 0.01em;
+  text-shadow: 0 1px 16px rgba(0,0,0,0.35);
+}
+@keyframes respirar-ciclo { 0% { transform: scale(0.55); } 50% { transform: scale(1); } 100% { transform: scale(0.55); } }
+.visor-respirar.en-pausa .visor-respirar-circulo, .visor-respirar.en-pausa img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .visor { animation: none; }
+  .visor-respirar img { animation: none; }
+  .visor-respirar-circulo { animation-duration: 8s; }
+}
+
+/* Historias sobre la foto del Inicio, arriba de todo */
+.historias-foto {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 1; margin: 0;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 8px;
+}
+.historias-foto .historia-circulo { color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,0.45); width: 66px; }
+.historias-foto .historia-anillo { width: 62px; height: 62px; background: conic-gradient(from 210deg, #F2B27A, #FFFFFF, #F2B27A); }
+.historias-foto .historia-anillo img { border-color: rgba(10,16,22,0.55); }
+.historias-foto .historia-circulo.vista .historia-anillo { background: rgba(255,255,255,0.45); }
+.historias-foto .historia-circulo.vista .historia-nombre { color: rgba(255,255,255,0.78); }
+.escena-arriba { padding-top: calc(124px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(116px + env(safe-area-inset-top, 0px)); } }
+.escena.en-recorrido .historias-foto { opacity: 0; pointer-events: none; }
+.historias-foto { transition: opacity 400ms ease; }
+
+/* ESCALA MÁS LIVIANA (28 nov): todo un punto más chico y con más aire
+   entre bloques, para que cada parte respire. */
+.screen-content { padding-left: 22px; padding-right: 22px; }
+.escena { margin-left: -22px; margin-right: -22px; }
+.historias { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; scroll-padding-inline: 22px; }
+
+.escena-titulo { font-size: 40px; }
+.escena-sub { font-size: 15px; }
+.escena-saludo { font-size: 14px; }
+.escena-panel { padding: 16px; border-radius: 24px; }
+.escena-panel-nombre { font-size: 17px; }
+.escena-panel-sub, .escena-panel-etiqueta { font-size: 13px; }
+.escena-comenzar, .escena-respirar { height: 44px; font-size: 15px; }
+.escena-respirar { font-size: 14px; }
+.historias-foto .historia-anillo { width: 56px; height: 56px; }
+.historias-foto .historia-circulo { width: 60px; font-size: 12px; }
+.escena-arriba { padding-top: calc(112px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(106px + env(safe-area-inset-top, 0px)); } }
+
+.section-title, .bloque-titulo { font-size: 18px; }
+.animo { margin: 32px 0 40px; }
+.animo-palabra { font-size: 15px; }
+.animo-cita { font-size: 19px; }
+.carrusel-item { width: 200px; }
+.carrusel-titulo { font-size: 17px; }
+
+.programa-nombre { font-size: 36px; }
+.programa-sub { font-size: 15px; }
+.programa-meta { font-size: 13px; margin-bottom: 8px; }
+.programa-lista-titulo { margin-top: 36px; }
+.paso { min-height: 70px; padding-top: 8px; padding-bottom: 8px; }
+.recorrido { gap: 12px; }
+.paso-foto { width: 54px; height: 54px; border-radius: 14px; }
+.paso-titulo { font-size: 15px; }
+.paso-meta { font-size: 13px; }
+
+.ritual-titulo { font-size: 33px; }
+.ritual-meta { font-size: 14px; margin-bottom: 24px; }
+.ritual-desc { font-size: 15px; margin: 32px 0 28px; }
+.chip { height: 28px; font-size: 12.5px; }
+.btn-main { min-height: 46px; font-size: 15px; }
+.btn-sec { min-height: 44px; font-size: 15px; }
+.guia { padding: 10px 12px; margin-bottom: 14px; }
+.guia img { width: 38px; height: 38px; }
+.guia-quien { font-size: 14px; }
+.guia-ig { font-size: 13px; }
+.segmento button { min-height: 36px; font-size: 14px; }
+
+.nav-item { font-size: 11.5px; }
+.compartir-icono { width: 38px; height: 38px; }
+
+/* Ajustes 28 nov: fotos de portada a todo el ancho con el nuevo margen,
+   tarjetas de la clase con el mismo espaciado que las filas de clases,
+   y círculos de historias más grandes. */
+.programa-hero { margin-left: -22px; margin-right: -22px; width: calc(100% + 44px); }
+.ritual-cuerpo { padding-left: 22px; padding-right: 22px; }
+.guia { margin: 0 0 12px; min-height: 70px; padding: 10px 14px 10px 10px; }
+.ritual-desc { margin-bottom: 28px; }
+.ritual-acciones { margin-top: 18px; gap: 8px; }
+.historias-foto .historia-anillo { width: 70px; height: 70px; }
+.historias-foto .historia-circulo { width: 76px; font-size: 12.5px; }
+.historias-foto { gap: 12px; }
+.escena-arriba { padding-top: calc(128px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 420px) { .escena-arriba { padding-top: calc(122px + env(safe-area-inset-top, 0px)); } }

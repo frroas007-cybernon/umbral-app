@@ -5,7 +5,7 @@
 //
 // IMPORTANTE: si se cambia esta lógica, subir el número de versión de CACHE
 // para que 'activate' limpie la caché vieja.
-const CACHE = 'umbral-v6';
+const CACHE = 'umbral-v7';
 // Audios que la persona guardó para escuchar sin conexión: no se borran al actualizar.
 const CACHE_AUDIO = 'umbral-audio';
 
@@ -43,6 +43,12 @@ self.addEventListener('fetch', (event) => {
   // backend (/api/*) o a servicios externos (Supabase, PostHog, Mercado Pago).
   // Esto evita cachear pagos, auth, o analítica.
   if (request.method !== 'GET' || !esMismoOrigen || esApi) {
+    return;
+  }
+
+  // Videos de las historias: directo a la red, sin pasar por el service worker
+  // (Safari pide los videos por partes y una respuesta intermedia los rompe).
+  if (/\.mp4$/.test(url.pathname)) {
     return;
   }
 

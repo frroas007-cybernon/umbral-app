@@ -21,7 +21,6 @@ function minutos(duracion) {
 function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
   const [proporcion, setProporcion] = useState(() => proporcionDe(imagen));
   const disponibles = items.filter(s => s.free);
-  const primera = disponibles[0];
   const total = disponibles.reduce((acc, s) => acc + minutos(s.duracion), 0);
   const Unidad = singular.charAt(0).toUpperCase() + singular.slice(1);
 
@@ -43,12 +42,6 @@ function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unid
         <div className="programa-meta">
           {disponibles.length === 1 ? `1 ${singular} disponible` : `${disponibles.length} ${unidad} disponibles`}, {total} minutos en total
         </div>
-
-        {primera && (
-          <button type="button" className="btn-main programa-cta" onClick={() => onAbrir(primera)}>
-            Comenzar con {primera.titulo}
-          </button>
-        )}
 
         <h2 className="section-title programa-lista-titulo">Tu recorrido</h2>
         <ol className="recorrido">
