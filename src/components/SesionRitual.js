@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import CompletadaModal from './CompletadaModal';
 import Reproductor from './Reproductor';
 import Volver from './Volver';
+import NavBar from './NavBar';
 import { proporcionDe, medirProporcion } from '../proporciones';
 import { useRacha } from '../hooks/useRacha';
 import { trackEvent, trackError } from '../analytics';
@@ -209,6 +210,8 @@ function SesionRitual({
           )}
         </div>
       </div>
+
+      <NavBar active="meditar" onNavigate={onNavigate} />
 
       <CompletadaModal
         visible={showModal}
