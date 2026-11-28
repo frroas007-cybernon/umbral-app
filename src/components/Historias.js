@@ -52,7 +52,7 @@ function Historias({ onNavigate, fotoRespirar }) {
             aria-label={`Ver la historia ${h.titulo}${vistas.has(h.id) ? ', ya vista' : ''}`}
           >
             <span className="historia-anillo">
-              <img src={h.poster || fotoRespirar.replace('.webp', '-s.webp')} alt="" loading="lazy" decoding="async" />
+              <img src={h.foto || fotoRespirar.replace('.webp', '-s.webp')} alt="" loading="lazy" decoding="async" />
             </span>
             <span className="historia-nombre">{h.nombre}</span>
           </button>

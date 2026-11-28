@@ -5,12 +5,12 @@ import { trackEvent } from './analytics';
 // el botón para ir a la clase completa. "Respirar" no es un video: es una
 // respiración guiada animada sobre la foto del momento del día.
 export const HISTORIAS = [
-  { id: 'respiracion', nombre: 'Respirar', titulo: 'Respiración, la base de todo', sub: 'Meditación guiada, 11 min', video: '/historias/respiracion-la-base-de-todo.mp4', poster: '/historias/respiracion-la-base-de-todo.webp', screen: 'sesion', param: 1 },
-  { id: 'imaginacion', nombre: 'Purificar', titulo: 'Imaginación que purifica', sub: 'Meditación guiada, 15 min', video: '/historias/imaginacion-que-purifica.mp4', poster: '/historias/imaginacion-que-purifica.webp', screen: 'sesion', param: 2 },
-  { id: 'observacion', nombre: 'Observar', titulo: 'Observación que libera', sub: 'Meditación guiada, 18 min', video: '/historias/observacion-que-libera.mp4', poster: '/historias/observacion-que-libera.webp', screen: 'sesion', param: 3 },
-  { id: 'calma', nombre: 'Calma', titulo: 'Afirmaciones para la calma', sub: 'Afirmaciones, 10 min', video: '/historias/calma.mp4', poster: '/historias/calma.webp', screen: 'afirmacion-detalle', param: null },
-  { id: 'yoga-1', nombre: 'Yoga 1', titulo: 'Conecta con tu cuerpo', sub: 'Clase de yoga, 11 min', video: '/historias/conecta-con-tu-cuerpo.mp4', poster: '/historias/conecta-con-tu-cuerpo.webp', screen: 'yoga-detalle', param: 1 },
-  { id: 'yoga-2', nombre: 'Yoga 2', titulo: 'Movimiento que libera', sub: 'Clase de yoga, 13 min', video: '/historias/movimiento-que-libera.mp4', poster: '/historias/movimiento-que-libera.webp', screen: 'yoga-detalle', param: 2 },
+  { id: 'respiracion', foto: '/ritual/imaginacion-s.webp', nombre: 'Respirar', titulo: 'Respiración, la base de todo', sub: 'Meditación guiada, 11 min', video: '/historias/respiracion-la-base-de-todo.mp4', poster: '/historias/respiracion-la-base-de-todo.webp', screen: 'sesion', param: 1 },
+  { id: 'imaginacion', foto: '/ritual/respiracion-s.webp', nombre: 'Purificar', titulo: 'Imaginación que purifica', sub: 'Meditación guiada, 15 min', video: '/historias/imaginacion-que-purifica.mp4', poster: '/historias/imaginacion-que-purifica.webp', screen: 'sesion', param: 2 },
+  { id: 'observacion', foto: '/ritual/observacion-s.webp', nombre: 'Observar', titulo: 'Observación que libera', sub: 'Meditación guiada, 18 min', video: '/historias/observacion-que-libera.mp4', poster: '/historias/observacion-que-libera.webp', screen: 'sesion', param: 3 },
+  { id: 'calma', foto: '/ritual/calma-s.webp', nombre: 'Calma', titulo: 'Afirmaciones para la calma', sub: 'Afirmaciones, 10 min', video: '/historias/calma.mp4', poster: '/historias/calma.webp', screen: 'afirmacion-detalle', param: null },
+  { id: 'yoga-1', foto: '/ritual/yoga-clase-1-s.webp', nombre: 'Yoga 1', titulo: 'Conecta con tu cuerpo', sub: 'Clase de yoga, 11 min', video: '/historias/conecta-con-tu-cuerpo.mp4', poster: '/historias/conecta-con-tu-cuerpo.webp', screen: 'yoga-detalle', param: 1 },
+  { id: 'yoga-2', foto: '/ritual/yoga-clase-2-s.webp', nombre: 'Yoga 2', titulo: 'Movimiento que libera', sub: 'Clase de yoga, 13 min', video: '/historias/movimiento-que-libera.mp4', poster: '/historias/movimiento-que-libera.webp', screen: 'yoga-detalle', param: 2 },
   { id: 'un-minuto', nombre: '1 minuto', titulo: 'Un minuto para respirar', sub: 'Respiración guiada, 1 min', respiracion: true, screen: 'respirar', param: null },
 ];
 
