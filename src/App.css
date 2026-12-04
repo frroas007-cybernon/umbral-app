@@ -1445,3 +1445,57 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 
 /* Barra flotante también en las clases */
 .ritual-cuerpo { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---- Método Umbral, Meditar, Yoga en silla y Pranayama (vista previa) ---- */
+.meditar { padding-top: calc(36px + env(safe-area-inset-top, 0px)); }
+.meditar-titulo, .metodo-titulo { font: 500 36px/1.05 'Cormorant Garamond', serif; margin: 0; color: var(--tinta); }
+.meditar-sub { margin: 8px 0 22px; font-size: 15px; line-height: 1.45; color: var(--tinta-sec); }
+.meditar-grupo { margin-top: 26px; }
+.meditar-grupo-titulo { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--tinta-sec); }
+.etiqueta-nuevo { margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #8A4E18; background: #F6E6D6; vertical-align: 2px; }
+.metodo-tarjeta-chica { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px; border: none; border-radius: 20px; background: var(--tinta); color: var(--fondo); text-align: left; cursor: pointer; }
+.metodo-tarjeta-chica .paso-titulo { color: var(--fondo); }
+.metodo-tarjeta-chica .paso-meta { color: color-mix(in srgb, var(--fondo) 75%, transparent); }
+.metodo-icono { width: 52px; height: 52px; flex: 0 0 auto; border-radius: 14px; display: grid; place-items: center; color: #F2B27A; background: rgba(242,178,122,0.16); }
+
+.metodo { padding-top: 0; }
+.metodo-cabecera { margin: 0 -22px 28px; padding: calc(64px + env(safe-area-inset-top, 0px)) 22px 28px; background: var(--tinta); color: var(--fondo); position: relative; }
+.metodo-cabecera .volver-foto { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 16px; }
+.metodo-titulo { color: var(--fondo); font-size: 40px; }
+.metodo-intro { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--fondo) 85%, transparent); }
+.metodo-etapas { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.metodo-etapas li { padding: 12px 10px; border-radius: 16px; background: color-mix(in srgb, var(--fondo) 9%, transparent); display: flex; flex-direction: column; gap: 4px; }
+.metodo-etapa-num { font-size: 12px; font-weight: 600; color: #F2B27A; }
+.metodo-etapa-nombre { font-size: 15px; font-weight: 600; }
+.metodo-etapa-ayuda { font-size: 12px; line-height: 1.35; color: color-mix(in srgb, var(--fondo) 75%, transparent); }
+.metodo-tiempos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 28px; }
+.metodo-tiempos button { height: 66px; border-radius: 18px; border: 1px solid var(--linea-fuerte); background: var(--superficie); color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+.metodo-tiempos button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+.metodo-tiempo-min { font-size: 19px; font-weight: 600; }
+.metodo-tiempo-nombre { font-size: 12px; }
+.metodo-pasos { list-style: none; margin: 12px 0 0; padding: 0; }
+.metodo-paso { cursor: default; }
+.metodo-paso-num { width: 54px; height: 54px; flex: 0 0 auto; border-radius: 14px; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.metodo-paso-num.etapa-0 { background: #E9DCCB; color: #6B4F35; }
+.metodo-paso-num.etapa-1 { background: #D7E4E6; color: #2C4A5A; }
+.metodo-paso-num.etapa-2 { background: #E2E0EC; color: #3E3A5C; }
+.metodo-cambiar { flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linea-fuerte); background: none; color: var(--tinta); font-size: 13px; cursor: pointer; }
+.metodo-comenzar { width: 100%; margin-top: 22px; }
+.metodo-nota { margin: 12px 0 0; font-size: 13px; color: var(--tinta-sec); text-align: center; }
+
+.clase-aviso { margin: 4px 0 18px; padding: 14px 16px; border-radius: 18px; background: #F6E6D6; color: #4A2E16; }
+.clase-aviso strong { display: block; font-size: 14px; margin-bottom: 6px; }
+.clase-aviso p { margin: 0; font-size: 13px; line-height: 1.5; }
+.clase-pronto { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 18px; border: 1px dashed var(--linea-fuerte); text-align: center; }
+.clase-pronto strong { font-size: 15px; color: var(--tinta); }
+.clase-pronto span { font-size: 13px; color: var(--tinta-sec); }
+.metodo-siguiente { width: 100%; margin: 0 0 18px; padding: 16px; border: none; border-radius: 18px; background: var(--tinta); color: var(--fondo); text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.metodo-siguiente-paso { font-size: 12px; color: #F2B27A; font-weight: 600; }
+.metodo-siguiente-nombre { font-size: 15px; font-weight: 600; }
+
+.metodo-promo { display: block; width: 100%; margin: 0 0 30px; padding: 20px; border: none; border-radius: 24px; background: var(--tinta); color: var(--fondo); text-align: left; cursor: pointer; }
+.metodo-promo-nuevo { font-size: 13px; font-weight: 600; color: #F2B27A; }
+.metodo-promo-titulo { display: block; margin: 6px 0 8px; font: 500 30px/1.05 'Cormorant Garamond', serif; }
+.metodo-promo-texto { display: block; margin: 0 0 16px; font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--fondo) 82%, transparent); }
+.metodo-promo-etapas { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.metodo-promo-etapas span { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--fondo) 12%, transparent); }

@@ -37,11 +37,17 @@ const Privacy = perezoso(() => import('./screens/Privacy'));
 const Login = perezoso(() => import('./screens/Login'));
 const CompletarPerfil = perezoso(() => import('./screens/CompletarPerfil'));
 const Respirar = perezoso(() => import('./screens/Respirar'));
+const Meditar = perezoso(() => import('./screens/Meditar'));
+const Metodo = perezoso(() => import('./screens/Metodo'));
+const Silla = perezoso(() => import('./screens/Silla'));
+const Pranayama = perezoso(() => import('./screens/Pranayama'));
+const ClaseNueva = perezoso(() => import('./screens/ClaseNueva'));
 
 const PANTALLAS = {
   meditaciones: Meditaciones, sesion: Sesion, afirmaciones: Afirmaciones,
   'afirmacion-detalle': AfirmacionDetalle, yoga: Yoga, 'yoga-detalle': YogaDetalle,
   perfil: Perfil, 'editar-perfil': EditarPerfil, privacy: Privacy, login: Login, respirar: Respirar,
+  meditar: Meditar, metodo: Metodo, silla: Silla, pranayama: Pranayama, 'clase-nueva': ClaseNueva,
 };
 
 // Transición entre pantallas. Ir hacia adentro (de una sección a una clase)
@@ -50,8 +56,9 @@ const PANTALLAS = {
 // cuando el navegador la tiene; si no, la pantalla nueva solo aparece con un fundido.
 const PROFUNDIDAD = {
   home: 0,
-  meditaciones: 1, afirmaciones: 1, yoga: 1, perfil: 1, respirar: 1,
-  sesion: 2, 'afirmacion-detalle': 2, 'yoga-detalle': 2, 'editar-perfil': 2, privacy: 2, login: 2,
+  meditar: 1, metodo: 1, perfil: 1, respirar: 1,
+  meditaciones: 2, afirmaciones: 2, yoga: 2, silla: 2, pranayama: 2,
+  sesion: 3, 'clase-nueva': 3, 'afirmacion-detalle': 3, 'yoga-detalle': 3, 'editar-perfil': 2, privacy: 2, login: 2,
 };
 
 function sinMovimiento() {
@@ -182,7 +189,7 @@ function App() {
   // Después de abrir, se precargan las demás pantallas sin bloquear el Inicio.
   useEffect(() => {
     const precargar = () => [
-      Meditaciones, Sesion, Afirmaciones, AfirmacionDetalle, Yoga, YogaDetalle, Perfil, Respirar,
+      Meditar, Metodo, Meditaciones, Sesion, Afirmaciones, AfirmacionDetalle, Yoga, YogaDetalle, Perfil, Respirar,
     ].forEach((p) => p.cargar().catch(() => {}));
     const t = setTimeout(precargar, 2500);
     return () => clearTimeout(t);
@@ -234,6 +241,11 @@ function App() {
       {screen === 'editar-perfil' && <EditarPerfil onNavigate={navigate} user={user} />}
       {screen === 'privacy' && <Privacy onNavigate={navigate} />}
       {screen === 'respirar' && <Respirar onNavigate={navigate} />}
+      {screen === 'meditar' && <Meditar onNavigate={navigate} />}
+      {screen === 'metodo' && <Metodo onNavigate={navigate} />}
+      {screen === 'silla' && <Silla onNavigate={navigate} />}
+      {screen === 'pranayama' && <Pranayama onNavigate={navigate} />}
+      {screen === 'clase-nueva' && <ClaseNueva onNavigate={navigate} user={user} param={screenParam} />}
       {screen === 'login' && (
         <Login
           onNavigate={navigate}

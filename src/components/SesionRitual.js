@@ -7,6 +7,7 @@ import { proporcionDe, medirProporcion } from '../proporciones';
 import { useRacha } from '../hooks/useRacha';
 import { trackEvent, trackError } from '../analytics';
 import { HISTORIAS, enlaceDe, prepararArchivo, compartirHistoria } from '../historias';
+import { pasoActual, guardarMetodo, terminarMetodo } from '../metodo';
 
 // Caché propia para los audios guardados sin conexión. El service worker no la
 // borra al actualizarse (ver public/sw.js).
@@ -20,7 +21,7 @@ function SesionRitual({
   imagen, imagenPos = '50% 50%',
   volverA, volverTexto,
   titulo, meta, desc,
-  audio, videoId, chips, guia,
+  audio, videoId, chips, guia, aviso, proximamente = false,
 }) {
   const tieneAudio = Boolean(audio);
   const [modo, setModo] = useState(tieneAudio ? 'audio' : 'video');
@@ -31,6 +32,20 @@ function SesionRitual({
   const [proporcion, setProporcion] = useState(() => proporcionDe(imagen));
   const [copiado, setCopiado] = useState(false);
   const { marcarCompletada, guardarRating } = useRacha(user, tipo);
+  // Si esta clase es un paso del Método Umbral en curso, al final se ofrece el siguiente.
+  const metodo = useMemo(() => pasoActual(window.location.pathname), []);
+  const seguirMetodo = () => {
+    if (!metodo) return;
+    if (metodo.siguiente) {
+      trackEvent('metodo_paso_siguiente', { paso: metodo.numero + 1 });
+      guardarMetodo(metodo.elegidas, metodo.paso + 1);
+      onNavigate(metodo.siguiente.screen, metodo.siguiente.param);
+    } else {
+      trackEvent('metodo_terminado');
+      terminarMetodo();
+      onNavigate('home');
+    }
+  };
   const [avisoHistoria, setAvisoHistoria] = useState('');
 
   // Si esta práctica tiene clip, se puede compartir como historia de Instagram.
@@ -122,7 +137,19 @@ function SesionRitual({
           </div>
         )}
 
-        {modo === 'audio' ? (
+        {aviso && (
+          <div className="clase-aviso" role="note">
+            <strong>Antes de empezar</strong>
+            <p>{aviso}</p>
+          </div>
+        )}
+
+        {proximamente ? (
+          <div className="clase-pronto">
+            <strong>El video llega pronto</strong>
+            <span>Estamos grabando esta clase. Muy luego la vas a poder hacer aquí.</span>
+          </div>
+        ) : modo === 'audio' ? (
           <Reproductor
             src={audio}
             titulo={tituloPlano}
@@ -150,6 +177,15 @@ function SesionRitual({
         )}
 
         <p className="ritual-desc">{desc}</p>
+
+        {metodo && (
+          <button type="button" className="metodo-siguiente" onClick={seguirMetodo}>
+            <span className="metodo-siguiente-paso">Método Umbral, paso {metodo.numero} de {metodo.total}</span>
+            <span className="metodo-siguiente-nombre">
+              {metodo.siguiente ? `Sigue con ${metodo.siguiente.etapa.toLowerCase()}: ${metodo.siguiente.titulo}` : 'Terminar el método'}
+            </span>
+          </button>
+        )}
 
         {guia && (
           <a

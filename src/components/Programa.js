@@ -18,7 +18,7 @@ function minutos(duracion) {
   return isNaN(n) ? 0 : n;
 }
 
-function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
+function Programa({ onVolver, volverTexto = 'Inicio', nombre, imagen, imagenPos, titulo, subtitulo, unidad, singular, items, onAbrir }) {
   const [proporcion, setProporcion] = useState(() => proporcionDe(imagen));
   const disponibles = items.filter(s => s.free);
   const total = disponibles.reduce((acc, s) => acc + minutos(s.duracion), 0);
@@ -33,7 +33,7 @@ function Programa({ onVolver, nombre, imagen, imagenPos, titulo, subtitulo, unid
           style={{ objectPosition: imagenPos || 'center' }}
           onLoad={(e) => medirProporcion(imagen, e.currentTarget, setProporcion)}
         />
-        {onVolver && <Volver texto="Inicio" onClick={onVolver} sobreFoto />}
+        {onVolver && <Volver texto={volverTexto} onClick={onVolver} sobreFoto />}
       </div>
 
       <div className="programa-cuerpo">

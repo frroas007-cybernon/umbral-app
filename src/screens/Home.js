@@ -49,8 +49,10 @@ function debeMostrarRecorrido() {
 const CARRUSEL = [
   { titulo: 'Meditaciones', sub: '3 sesiones guiadas', screen: 'meditaciones', imagen: '/carrusel/meditaciones-4x5.webp' },
   { titulo: 'Afirmaciones', sub: 'Frases para la calma', screen: 'afirmaciones', imagen: '/carrusel/afirmaciones-4x5.webp' },
-  { titulo: 'Yoga', sub: 'Clases cortas', screen: 'yoga', imagen: '/carrusel/yoga-4x5.webp' },
-  { titulo: 'Respirar', sub: 'Un minuto, guiado', screen: 'respirar', imagen: '/carrusel/respirar-4x5.webp' },
+  { titulo: 'Yoga', sub: 'Clases cortas, de pie', screen: 'yoga', imagen: '/carrusel/yoga-4x5.webp' },
+  { titulo: 'Yoga en silla', sub: 'Suave, sin bajar al suelo', screen: 'silla', imagen: '/ritual/yoga-clase-1.webp' },
+  { titulo: 'Pranayama', sub: 'Respiración en 3 niveles', screen: 'pranayama', imagen: '/carrusel/respirar-4x5.webp' },
+  { titulo: 'Respira ahora', sub: 'Un minuto, guiado en pantalla', screen: 'respirar', imagen: '/inicio/amanecer.webp' },
 ];
 
 // Sugerencia según el momento del día...
@@ -241,28 +243,49 @@ function Home({ onNavigate, user }) {
           </div>
 
           <div className="escena-panel">
-            <div className="escena-panel-etiqueta">{eleccion.titulo}</div>
-            <div className="escena-panel-nombre">{practica.nombre}</div>
-            <div className="escena-panel-sub">{practica.sub}</div>
+            {animo ? (
+              <>
+                <div className="escena-panel-etiqueta">{eleccion.titulo}</div>
+                <div className="escena-panel-nombre">{practica.nombre}</div>
+                <div className="escena-panel-sub">{practica.sub}</div>
+              </>
+            ) : (
+              <>
+                <div className="escena-panel-etiqueta">Para hoy, desde 25 minutos</div>
+                <div className="escena-panel-nombre">El Método Umbral</div>
+                <div className="escena-panel-sub">Cuerpo, respiración y mente, en una sola práctica</div>
+              </>
+            )}
             <div className="escena-panel-acciones">
               <button
                 type="button"
                 className="escena-comenzar"
                 onClick={() => {
-                  trackEvent('sugerencia_abierta', { momento, animo: animo || 'ninguno', practica: eleccion.practica });
+                  if (!animo) {
+                    trackEvent('metodo_abierto', { desde: 'inicio' });
+                    onNavigate('metodo');
+                    return;
+                  }
+                  trackEvent('sugerencia_abierta', { momento, animo, practica: eleccion.practica });
                   onNavigate(practica.screen, practica.param);
                 }}
               >
                 Comenzar
               </button>
               <button type="button" className="escena-respirar" onClick={() => onNavigate('respirar')}>
-                Respirar 1 min
+                Respira ahora
               </button>
             </div>
           </div>
         </section>
 
         <div className="hoja">
+        <button type="button" className="metodo-promo" onClick={() => { trackEvent('metodo_abierto', { desde: 'tarjeta' }); onNavigate('metodo'); }}>
+          <span className="metodo-promo-nuevo">Nuevo</span>
+          <span className="metodo-promo-titulo">Descubre el Método Umbral</span>
+          <span className="metodo-promo-texto">Mueve el cuerpo, ordena la respiración y luego medita. Del cuerpo a la mente, para que meditar sea fácil incluso la primera vez.</span>
+          <span className="metodo-promo-etapas" aria-hidden="true"><span>Cuerpo</span>›<span>Respiración</span>›<span>Mente</span></span>
+        </button>
         <section className="animo" aria-labelledby="animo-titulo">
           <h2 id="animo-titulo" className="bloque-titulo">¿Cómo llegas?</h2>
           <div className="animo-palabras">

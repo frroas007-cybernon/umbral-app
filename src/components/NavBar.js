@@ -37,7 +37,7 @@ function IconoPerfil({ activo }) {
 
 const PESTANAS = [
   { key: 'inicio', label: 'Inicio', destino: 'home', Icono: IconoInicio },
-  { key: 'meditar', label: 'Meditar', destino: 'meditaciones', Icono: IconoMeditar },
+  { key: 'meditar', label: 'Meditar', destino: 'meditar', Icono: IconoMeditar },
   { key: 'perfil', label: 'Perfil', destino: 'perfil', Icono: IconoPerfil },
 ];
 

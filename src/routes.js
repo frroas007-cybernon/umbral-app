@@ -1,3 +1,5 @@
+import { claseDe } from './clasesNuevas';
+
 // Mapa entre las pantallas internas de la app y sus URLs.
 // Cada pantalla tiene su propia dirección, para poder compartirla y para que
 // funcione el botón "atrás" del navegador.
@@ -24,6 +26,10 @@ const RUTAS_FIJAS = {
   login: '/perfil/ingresar',
   privacy: '/perfil/privacidad',
   respirar: '/respirar',
+  meditar: '/meditar',
+  metodo: '/metodo',
+  silla: '/yoga-en-silla',
+  pranayama: '/pranayama',
 };
 
 export function pathDe(screen, param) {
@@ -35,6 +41,7 @@ export function pathDe(screen, param) {
     const slug = YOGA_SLUG[param] || YOGA_SLUG[1];
     return `/yoga/${slug}`;
   }
+  if (screen === 'clase-nueva') return `/${param}`;
   return RUTAS_FIJAS[screen] || '/';
 }
 
@@ -51,6 +58,9 @@ export function pantallaDe(pathname) {
     const id = Object.keys(SESIONES_SLUG).find((k) => SESIONES_SLUG[k] === sesion[1]);
     if (id) return { screen: 'sesion', param: Number(id) };
   }
+
+  const nueva = path.match(/^\/(yoga-en-silla|pranayama)\/([^/]+)$/);
+  if (nueva && claseDe(`${nueva[1]}/${nueva[2]}`)) return { screen: 'clase-nueva', param: `${nueva[1]}/${nueva[2]}` };
 
   const clase = path.match(/^\/yoga\/([^/]+)$/);
   if (clase) {
