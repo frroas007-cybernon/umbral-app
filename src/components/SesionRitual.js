@@ -7,6 +7,7 @@ import { proporcionDe, medirProporcion } from '../proporciones';
 import { useRacha } from '../hooks/useRacha';
 import { trackEvent, trackError } from '../analytics';
 import { HISTORIAS, enlaceDe, prepararArchivo, compartirHistoria } from '../historias';
+import { esNativo, compartirNativo, urlVideo } from '../nativo';
 
 // Caché propia para los audios guardados sin conexión. El service worker no la
 // borra al actualizarse (ver public/sw.js).
@@ -74,6 +75,10 @@ function SesionRitual({
     const url = `https://www.umbralapp.lat${window.location.pathname}`;
     const texto = `${tituloPlano}, en Umbral`;
     trackEvent('clase_compartida', { tipo, sesion: sesionKey });
+    if (esNativo()) {
+      try { await compartirNativo({ title: texto, text: `Te comparto esta práctica: ${texto}`, url }); } catch (e) { /* cancelado */ }
+      return;
+    }
     try {
       if (navigator.share) {
         await navigator.share({ title: texto, text: `Te comparto esta práctica: ${texto}`, url });
@@ -141,7 +146,7 @@ function SesionRitual({
         ) : (
           <div className="video-box">
             <iframe
-              src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1${tieneAudio ? '' : '&autoplay=1'}`}
+              src={urlVideo(videoId, !tieneAudio)}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               title={tituloPlano}

@@ -1,5 +1,6 @@
 import { pathDe } from './routes';
 import { trackEvent } from './analytics';
+import { esNativo, compartirNativo, compartirVideoNativo } from './nativo';
 
 // Historias del Inicio: un clip vertical corto de cada práctica y, al final,
 // el botón para ir a la clase completa. "Respirar" no es un video: es una
@@ -45,6 +46,15 @@ export async function compartirHistoria(h, origen) {
   const archivo = archivos.get(h.id);
   const listo = archivo instanceof File ? archivo : null;
   trackEvent('historia_compartida', { historia: h.id, origen, con_video: Boolean(listo) });
+  if (esNativo()) {
+    try {
+      if (listo) await compartirVideoNativo(listo, { title: h.titulo, text: texto });
+      else await compartirNativo({ title: h.titulo, text: texto, url });
+      return 'compartido';
+    } catch (e) {
+      return 'cancelado';
+    }
+  }
   try {
     if (listo && navigator.canShare && navigator.canShare({ files: [listo] })) {
       await navigator.share({ files: [listo], title: h.titulo, text: texto });
