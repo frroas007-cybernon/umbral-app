@@ -11,6 +11,7 @@ const SESIONES_SLUG = {
 const YOGA_SLUG = {
   1: 'conecta-con-tu-cuerpo',
   2: 'movimiento-que-libera',
+  3: 'equilibrio-que-sostiene',
 };
 
 const RUTAS_FIJAS = {

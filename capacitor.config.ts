@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.umbral.app',
+  appId: 'lat.umbralapp',
   appName: 'Umbral',
   webDir: 'build'
 };

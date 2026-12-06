@@ -13,8 +13,11 @@ function enviar(fn) {
 }
 
 export function initAnalytics() {
-  const key = process.env.REACT_APP_POSTHOG_KEY;
-  const host = process.env.REACT_APP_POSTHOG_HOST;
+  // La clave de PostHog es pública (va en el navegador de todas formas). Con este
+  // valor por defecto, la app compilada en el Mac también envía datos aunque no
+  // tenga un archivo .env.
+  const key = process.env.REACT_APP_POSTHOG_KEY || 'phc_BYhqcvnscUck7t3QXLrnLzwhXZphP7f8S4fTAXHjdNMn';
+  const host = process.env.REACT_APP_POSTHOG_HOST || 'https://us.i.posthog.com';
 
   if (!key || !host) {
     console.warn('PostHog: faltan REACT_APP_POSTHOG_KEY / REACT_APP_POSTHOG_HOST, analytics desactivado.');

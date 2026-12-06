@@ -57,6 +57,10 @@
       "destination": "/compartir/yoga--movimiento-que-libera.html"
     },
     {
+      "source": "/yoga/equilibrio-que-sostiene",
+      "destination": "/compartir/yoga--equilibrio-que-sostiene.html"
+    },
+    {
       "source": "/respirar",
       "destination": "/compartir/respirar.html"
     },

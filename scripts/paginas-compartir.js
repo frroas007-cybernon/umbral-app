@@ -19,6 +19,7 @@ const PAGINAS = [
   { ruta: '/yoga', titulo: 'Yoga | Umbral', desc: 'Clases cortas de yoga para todos los niveles, guiadas por Caty.', img: 'yoga' },
   { ruta: '/yoga/conecta-con-tu-cuerpo', titulo: 'Conecta con tu cuerpo, yoga suave | Umbral', desc: 'Clase de yoga de 11 minutos para todos los niveles. Movimientos simples para volver a habitar tu cuerpo.', img: 'conecta-con-tu-cuerpo' },
   { ruta: '/yoga/movimiento-que-libera', titulo: 'Movimiento que libera, yoga para soltar tensión | Umbral', desc: 'Clase de yoga de 13 minutos: movimientos fluidos guiados por la respiración para liberar tensión.', img: 'movimiento-que-libera' },
+  { ruta: '/yoga/equilibrio-que-sostiene', titulo: 'Equilibrio que sostiene, yoga para el equilibrio | Umbral', desc: 'Clase de yoga de 12 minutos: posturas de equilibrio guiadas por la respiración, para todos los niveles.', img: 'equilibrio-que-sostiene' },
   { ruta: '/respirar', titulo: 'Un minuto para respirar | Umbral', desc: 'Seis respiraciones lentas, guiadas. Un minuto para volver a ti.', img: 'respirar' },
 ];
 

@@ -1,114 +1,90 @@
-# Umbral — Contenido para App Store Connect
+# Umbral: textos para App Store Connect
 
-Preparado: 30 de julio de 2026. Contenido de referencia para pegar directo en los campos de App Store Connect al crear la ficha. Revisa límites de caracteres — Apple los corta automáticamente si te pasas.
+Actualizado el 6 de diciembre de 2026, para la versión 1.0 en iOS. Cada bloque va tal cual en su campo de App Store Connect.
 
----
+## Información de la app
 
-## 1. Información básica
-
-**Nombre de la app** (30 caracteres máx.)
+Nombre (máximo 30 caracteres)
 ```
 Umbral: Meditación y Calma
 ```
 
-**Subtítulo** (30 caracteres máx.)
+Subtítulo (máximo 30)
 ```
 Meditación y yoga en español
 ```
 
-**Texto promocional** (170 caracteres máx. — se puede editar en cualquier momento sin nueva revisión)
-```
-Meditación, afirmaciones y yoga en español, gratis siempre. Hecha en Chile, para acompañar tu práctica diaria.
-```
+Categoría principal: Salud y forma física. Secundaria: Estilo de vida.
 
-**Categoría principal**
-```
-Salud y forma física (Health & Fitness)
-```
+Bundle ID: `lat.umbralapp` (el mismo que Android). SKU: `umbral-ios`.
 
-**Categoría secundaria (opcional)**
+## Texto promocional (máximo 170, se cambia sin nueva revisión)
 ```
-Estilo de vida (Lifestyle)
+Meditaciones, afirmaciones y yoga en español, gratis siempre. Hecha en Reñaca, Chile, para acompañar tu pausa de cada día.
 ```
 
----
-
-## 2. Descripción (4000 caracteres máx.)
-
+## Descripción (máximo 4000)
 ```
-Umbral es tu espacio diario para meditar, respirar y reconectar contigo mismo/a — en español, con una mirada latinoamericana, y completamente gratis.
+Umbral es un espacio para hacer una pausa: meditar, respirar y moverte, en español y gratis.
 
-¿QUÉ ENCONTRARÁS EN UMBRAL?
+Lo que encuentras en Umbral
 
-🧘 Meditaciones guiadas para comenzar tu práctica, sin experiencia previa.
-✨ Afirmaciones diseñadas para reprogramar tu diálogo interno y cultivar calma.
-🤸 Clases de yoga para moverte con intención y presencia.
-🌅 Un check-in diario de cómo te sientes, para acompañar tu proceso día a día.
-🎧 Modo solo-audio para practicar sin pantalla, y guardado offline para escuchar sin conexión.
-🔥 Seguimiento de tu racha de práctica, para sostener el hábito en el tiempo.
+Meditaciones guiadas para empezar desde cero: Respiración, la base de todo; Imaginación que purifica; y Observación que libera.
 
-POR QUÉ UMBRAL
+Afirmaciones para la calma, para escuchar con los ojos cerrados.
 
-Las apps de meditación más conocidas están en inglés y cuestan más de $60.000 CLP al año. Umbral nace en Chile, pensada para hispanohablantes, con contenido de alta calidad de producción — y es y será siempre gratuita. Sin suscripciones, sin contenido bloqueado detrás de un muro de pago.
+Clases cortas de yoga para todos los niveles, guiadas por Caty.
 
-Puedes usar Umbral sin crear cuenta. Si más adelante quieres guardar tu racha y acceder desde otro dispositivo, crear una cuenta toma menos de un minuto.
+Respira ahora: un minuto de respiración guiada en pantalla, para cuando no tienes tiempo.
 
-Comienza hoy tu práctica. Un momento de pausa, todos los días, puede cambiar cómo transitas el resto.
-```
+¿Cómo llegas?: eliges cómo te sientes y recibes una práctica de menos de un minuto para ese momento, y la sesión que sigue.
 
----
+Historias: un adelanto corto de cada práctica, como en Instagram, para descubrir qué hacer hoy.
 
-## 3. Palabras clave (100 caracteres máx., separadas por coma, sin espacios después de la coma)
+Un inicio que cambia con la luz del día: amanecer, día, atardecer y noche, según la hora real.
 
-```
-meditación,yoga,afirmaciones,bienestar,calma,respiración,mindfulness,ansiedad,sueño,relajación,chile
+Escucha sin conexión, recordatorio diario y tu racha de días seguidos.
+
+Por qué Umbral
+
+Las apps de meditación más conocidas están en inglés y son de pago. Umbral nace en Chile, pensada para quienes hablan español, con contenido grabado por nosotros y gratis. Sin suscripciones y sin contenido bloqueado.
+
+Puedes usar Umbral sin crear una cuenta. Si quieres guardar tu racha, crear una cuenta toma menos de un minuto, y puedes eliminarla cuando quieras desde tu perfil.
+
+Umbral es una herramienta de bienestar y no reemplaza la atención de un profesional de salud.
 ```
 
----
-
-## 4. URLs
-
-**Support URL** (obligatoria)
+## Palabras clave (máximo 100, separadas por coma sin espacio)
 ```
-https://umbral-app-psi.vercel.app
+meditación,yoga,respiración,afirmaciones,calma,ansiedad,mindfulness,relajación,bienestar,dormir,chile
 ```
 
-**Marketing URL** (opcional)
-```
-https://umbral-app-psi.vercel.app
-```
+## URLs
+- Soporte: `https://www.umbralapp.lat`
+- Marketing: `https://www.umbralapp.lat`
+- Política de privacidad: `https://www.umbralapp.lat/privacidad`
 
-**Privacy Policy URL** (obligatoria)
+## Copyright
 ```
-https://umbral-app-psi.vercel.app/privacidad.html
-```
-
----
-
-## 5. Copyright
-
-```
-© 2026 Francisco Roa
+2026 Francisco Roa
 ```
 
----
+## Clasificación por edad
+Todo en "Ninguno": sin violencia, contenido sexual, drogas, apuestas ni terror. Debería quedar en 4+.
 
-## 6. Clasificación por edad (cuestionario de Apple)
-
-Umbral no tiene contenido violento, sexual, de drogas, apuestas ni terror. Al completar el cuestionario de Apple, todas las categorías de contenido sensible deben marcarse como "Ninguno" — la app debería calificar para **4+**.
-
----
-
-## 7. Información de contacto para el equipo de revisión de Apple (no es pública)
-
-Completa con tus datos reales al momento de subir la ficha: nombre, teléfono, email. Si Apple necesita iniciar sesión para revisar la app, indicar que **no requiere cuenta** — se puede probar completo en modo invitado (botón "Omitir"/uso directo, sin login).
-
----
-
-## 8. Notas para la revisión de Apple (App Review Notes)
-
+## Notas para la revisión de Apple
 ```
-Umbral es una app 100% gratuita. No incluye compras dentro de la app ni suscripciones — cualquier aporte económico es una donación externa voluntaria procesada por Mercado Pago, no una condición para usar ninguna función de la app. Toda la funcionalidad está disponible sin necesidad de crear cuenta (modo invitado).
+Umbral es gratuita y no tiene compras dentro de la app ni suscripciones. No requiere cuenta: la app se abre directo y todo se puede usar sin iniciar sesión. Si el revisor quiere probar la cuenta, puede crear una con cualquier correo desde la pestaña Perfil; la cuenta se elimina desde Perfil > Eliminar cuenta. Los videos de yoga se reproducen desde nuestro canal de YouTube.
 ```
 
-Esta nota es importante: aclara de entrada por qué no hay In-App Purchase configurado a pesar de que existe un flujo de "apoyo/donación" — evita que el revisor lo marque como intento de evadir las comisiones de Apple sobre compras digitales.
+## Privacidad de la app (cuestionario "App Privacy")
+Datos recogidos, ninguno usado para rastreo publicitario:
+- Información de contacto: nombre y correo, vinculados a la persona, para el funcionamiento de la app (solo si crea cuenta).
+- Uso: interacción con la app (PostHog), no vinculada a publicidad, para analítica.
+- Diagnóstico: errores de la app (PostHog), para analítica.
+- Ubicación aproximada: país y ciudad por IP (PostHog), para analítica.
+
+No hay rastreo entre apps de otras empresas, así que no corresponde el aviso de App Tracking Transparency.
+
+## Capturas
+Seis capturas de 1320 × 2868 (iPhone de 6,9 pulgadas), en `store-assets/ios/`. Con ese tamaño Apple las usa para los demás iPhone. La app queda solo para iPhone, así que no se piden capturas de iPad.
