@@ -12,6 +12,7 @@ export const HISTORIAS = [
   { id: 'calma', foto: '/ritual/calma-s.webp', nombre: 'Calma', titulo: 'Afirmaciones para la calma', sub: 'Afirmaciones, 10 min', video: '/historias/calma.mp4', poster: '/historias/calma.webp', screen: 'afirmacion-detalle', param: null },
   { id: 'yoga-1', foto: '/ritual/yoga-clase-1-s.webp', nombre: 'Yoga', titulo: 'Conecta con tu cuerpo', sub: 'Clase de yoga, 11 min', video: '/historias/conecta-con-tu-cuerpo.mp4', poster: '/historias/conecta-con-tu-cuerpo.webp', screen: 'yoga-detalle', param: 1 },
   { id: 'yoga-2', foto: '/ritual/yoga-clase-2-s.webp', nombre: 'Yoga', titulo: 'Movimiento que libera', sub: 'Clase de yoga, 13 min', video: '/historias/movimiento-que-libera.mp4', poster: '/historias/movimiento-que-libera.webp', screen: 'yoga-detalle', param: 2 },
+  { id: 'yoga-3', foto: '/ritual/yoga-clase-3-s.webp', nombre: 'Yoga', titulo: 'Equilibrio que sostiene', sub: 'Clase de yoga, 12 min', video: '/historias/equilibrio-que-sostiene.mp4', poster: '/historias/equilibrio-que-sostiene.webp', screen: 'yoga-detalle', param: 3 },
   { id: 'un-minuto', nombre: '1 minuto', titulo: 'Un minuto para respirar', sub: 'Respiración guiada, 1 min', respiracion: true, screen: 'respirar', param: null },
 ];
 

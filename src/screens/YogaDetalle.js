@@ -26,6 +26,16 @@ export const CLASES_YOGA = {
     desc: 'Una clase de 13 minutos para soltar lo que el cuerpo viene cargando. Movimientos fluidos guiados por la respiración, para liberar tensión acumulada y terminar más liviano.',
     videoId: 'ijBlLG8kNf4',
   },
+  3: {
+    sesionKey: 'equilibrio-sostiene',
+    titulo: ['Equilibrio', 'que sostiene'],
+    minutos: 12,
+    imagen: '/ritual/yoga-clase-3.webp',
+    imagenPos: '47% 70%',
+    chips: ['Todos los niveles', 'Necesitas un mat'],
+    desc: 'Una clase para encontrar estabilidad en el cuerpo y en la mente. Posturas de equilibrio guiadas por la respiración para fortalecer piernas y centro, con una versión más simple de cada una para que nadie se quede afuera.',
+    videoId: 'HtUlRjVa0c0',
+  },
 };
 
 function YogaDetalle({ onNavigate, user, claseId }) {
