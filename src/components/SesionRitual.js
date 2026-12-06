@@ -7,7 +7,7 @@ import { proporcionDe, medirProporcion } from '../proporciones';
 import { useRacha } from '../hooks/useRacha';
 import { trackEvent, trackError } from '../analytics';
 import { HISTORIAS, enlaceDe, prepararArchivo, compartirHistoria } from '../historias';
-import { esNativo, compartirNativo, urlVideo } from '../nativo';
+import { esNativo, compartirNativo, urlVideo, urlMedia } from '../nativo';
 
 // Caché propia para los audios guardados sin conexión. El service worker no la
 // borra al actualizarse (ver public/sw.js).
@@ -21,8 +21,9 @@ function SesionRitual({
   imagen, imagenPos = '50% 50%',
   volverA, volverTexto,
   titulo, meta, desc,
-  audio, videoId, chips, guia,
+  audio: audioRuta, videoId, chips, guia,
 }) {
+  const audio = audioRuta ? urlMedia(audioRuta) : null;
   const tieneAudio = Boolean(audio);
   const [modo, setModo] = useState(tieneAudio ? 'audio' : 'video');
   const [videoActivo, setVideoActivo] = useState(tieneAudio);

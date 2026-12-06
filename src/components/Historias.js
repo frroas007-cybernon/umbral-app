@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom';
 import { HISTORIAS, prepararArchivo, compartirHistoria } from '../historias';
 import { trackEvent } from '../analytics';
+import { urlMedia } from '../nativo';
 
 const VISTAS = 'umbral_historias_vistas';
 const RESPIRAR_MS = 24000; // tres respiraciones de 4 s + 4 s
@@ -201,7 +202,7 @@ function Visor({ lista, inicio, fotoRespirar, onVista, onCerrar, onIr }) {
           <video
             key={h.id}
             ref={video}
-            src={h.video}
+            src={urlMedia(h.video)}
             poster={h.poster}
             autoPlay
             muted={!sonido}

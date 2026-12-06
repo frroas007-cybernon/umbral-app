@@ -27,6 +27,12 @@ export async function compartirVideoNativo(archivo, { title, text }) {
   await Share.share({ title, text, files: [uri], dialogTitle: title });
 }
 
+// Audios y videos de historias no van dentro de la app instalada (la harían
+// pesar más de 100 MB): ahí se cargan desde umbralapp.lat. En la web, igual que siempre.
+export function urlMedia(ruta) {
+  return esNativo() ? `https://www.umbralapp.lat${ruta}` : ruta;
+}
+
 // YouTube no reproduce videos incrustados en una app sin dirección web propia
 // (iOS muestra "Error 153"). En la app instalada el video se carga a través de
 // una página de umbralapp.lat, que sí tiene dirección web.

@@ -1,6 +1,6 @@
 import { pathDe } from './routes';
 import { trackEvent } from './analytics';
-import { esNativo, compartirNativo, compartirVideoNativo } from './nativo';
+import { esNativo, compartirNativo, compartirVideoNativo, urlMedia } from './nativo';
 
 // Historias del Inicio: un clip vertical corto de cada práctica y, al final,
 // el botón para ir a la clase completa. "Respirar" no es un video: es una
@@ -28,7 +28,7 @@ export function prepararArchivo(h) {
   if (!h || !h.video || archivos.has(h.id)) return;
   // Versión para compartir: 9:16, con la marca Umbral, el nombre de la
   // práctica y umbralapp.lat sobre el video.
-  const promesa = fetch(h.video.replace('.mp4', '-compartir.mp4'))
+  const promesa = fetch(urlMedia(h.video.replace('.mp4', '-compartir.mp4')))
     .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('sin video'))))
     .then((blob) => { const f = new File([blob], `umbral-${h.id}.mp4`, { type: 'video/mp4' }); archivos.set(h.id, f); return f; })
     .catch(() => { archivos.delete(h.id); return null; });
