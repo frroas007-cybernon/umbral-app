@@ -1445,3 +1445,25 @@ button.guia { width: 100%; border: none; cursor: pointer; text-align: left; font
 
 /* Barra flotante también en las clases */
 .ritual-cuerpo { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+
+/* iPhone (6 dic): con viewport-fit=cover la foto de portada sube detrás de
+   la hora y la cámara. Se alarga en ese mismo alto para que lo que se veía
+   antes (la cara, la postura) siga visible bajo la barra de estado. */
+.ritual-hero {
+  height: calc(min(46vh, 380px) + env(safe-area-inset-top, 0px));
+  max-height: calc(min(46vh, 380px) + env(safe-area-inset-top, 0px));
+}
+.programa-hero {
+  height: calc(min(40vh, 320px) + env(safe-area-inset-top, 0px));
+  max-height: calc(min(40vh, 320px) + env(safe-area-inset-top, 0px));
+}
+.ritual-hero::before, .programa-hero::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 1; pointer-events: none;
+  height: calc(env(safe-area-inset-top, 0px) + 24px);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0));
+}
+/* En las listas (Yoga, Meditaciones, Afirmaciones) la foto empieza bajo la
+   barra de estado: así nunca queda una cabeza detrás de la hora. */
+.programa-hero { background: var(--fondo); }
+.programa-hero img { top: env(safe-area-inset-top, 0px); height: calc(100% - env(safe-area-inset-top, 0px)); }
+.programa-hero::before { display: none; }
